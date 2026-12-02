@@ -22,9 +22,10 @@ COPY --from=fetch /usr/local/bin/doriancoin-cli /usr/local/bin/doriancoin-cli
 COPY licenses/upstream-COPYING /usr/share/doc/doriancoin/upstream-COPYING
 ENV HOME=/home/doriancoin
 WORKDIR /home/doriancoin
+COPY --chmod=755 docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 USER 10001:10001
 VOLUME ["/home/doriancoin/.doriancoin"]
 EXPOSE 1949
 HEALTHCHECK --interval=30s --timeout=10s --start-period=2m --retries=3 CMD doriancoin-cli -datadir=/home/doriancoin/.doriancoin -conf=/home/doriancoin/.doriancoin/doriancoin.conf getblockcount >/dev/null || exit 1
-ENTRYPOINT ["doriancoind"]
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 CMD ["-datadir=/home/doriancoin/.doriancoin", "-conf=/home/doriancoin/.doriancoin/doriancoin.conf", "-printtoconsole"]

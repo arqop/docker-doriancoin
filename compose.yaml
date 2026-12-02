@@ -1,11 +1,35 @@
+secrets:
+  doriancoin_rpc_user:
+    environment: DORIANCOIN_RPC_USER
+  doriancoin_rpc_password:
+    environment: DORIANCOIN_RPC_PASSWORD
+
 services:
   doriancoin:
-    image: ghcr.io/arqop/doriancoin:v0.21.83
+    image: ghcr.io/arqop/doriancoin:v0.21.83-arqop1
     platform: linux/amd64
     restart: unless-stopped
     user: "10001:10001"
+    environment:
+      RPC_DAEMON: /usr/local/bin/doriancoind
+      RPC_CONF_FILE: /home/doriancoin/.doriancoin/doriancoin.conf
+    secrets:
+      - source: doriancoin_rpc_user
+        target: rpc_user
+      - source: doriancoin_rpc_password
+        target: rpc_password
     ports:
       - "1949:1949"
     volumes:
       - ./doriancoin-data:/home/doriancoin/.doriancoin
-      - ./doriancoin.conf:/home/doriancoin/.doriancoin/doriancoin.conf:ro
+      - ./doriancoin.conf:/home/doriancoin/.doriancoin/doriancoin.conf:rw
+    networks:
+      doriancoin_rpc_backend:
+        ipv4_address: 10.240.16.2
+
+networks:
+  doriancoin_rpc_backend:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: "10.240.16.0/24"
