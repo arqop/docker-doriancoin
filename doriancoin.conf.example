@@ -1,0 +1,12 @@
+server=1
+daemon=0
+listen=1
+printtoconsole=1
+port=1949
+rpcport=1950
+rpcbind=0.0.0.0
+rpcallowip=172.16.0.0/12
+rpcuser=doriancoinrpc
+rpcpassword=replace-with-a-long-random-password
+txindex=1
+maxconnections=64
