@@ -22,7 +22,6 @@ services:
       - "1949:1949"
     volumes:
       - ./doriancoin-data:/home/doriancoin/.doriancoin
-      - ./doriancoin.conf:/home/doriancoin/.doriancoin/doriancoin.conf:rw
     networks:
       doriancoin_rpc_backend:
         ipv4_address: 10.240.16.2
