@@ -1,5 +1,7 @@
 # ARQOP Doriancoin image
 
+[![Image build](https://github.com/arqop/docker-doriancoin/actions/workflows/publish.yml/badge.svg)](https://github.com/arqop/docker-doriancoin/actions/workflows/publish.yml)
+
 A small, non-root container for the upstream Doriancoin Core Linux release. The image packages the upstream daemon and CLI binaries; it does not compile Doriancoin source. The x86_64 release archive is pinned by SHA-256 in the Dockerfile.
 
 - Upstream project: <https://github.com/doriancoin-project/doriancoin>

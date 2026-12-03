@@ -25,10 +25,17 @@ services:
     networks:
       doriancoin_rpc_backend:
         ipv4_address: 10.240.16.2
+    healthcheck:
+      test: ["CMD", "doriancoin-cli", "-datadir=/home/doriancoin/.doriancoin", "-conf=/home/doriancoin/.doriancoin/doriancoin.conf", "-rpcconnect=10.240.16.2", "getblockcount"]
+      interval: 30s
+      timeout: 60s
+      retries: 10
+      start_period: 30m
 
 networks:
   doriancoin_rpc_backend:
     driver: bridge
+    enable_ipv6: true
     ipam:
       config:
         - subnet: "10.240.16.0/24"
